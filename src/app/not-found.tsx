@@ -11,7 +11,7 @@ export default function NotFound() {
     <section className="flex min-h-dvh flex-col justify-center px-5 py-24 sm:px-8 lg:px-10">
       <div className="mx-auto w-full max-w-[1400px]">
         <p className="eyebrow">
-          <span className="text-chilli tabular-nums">404</span>
+          <span className="text-flame tabular-nums">404</span>
           <span aria-hidden="true" className="h-px w-5 bg-current opacity-40" />
           Page not found
         </p>

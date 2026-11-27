@@ -31,8 +31,8 @@ export const ROLES: readonly Role[] = [
       'Embeddings',
     ],
     highlights: [
-      'Architected the V2 re-architecture of a large-scale credit lending platform into scalable DDD-based microservices using Node.js, React, PostgreSQL, Kafka, Redis, and Kubernetes across hybrid cloud/on-prem environments.',
-      'Directed a 8+ engineer team across architecture, code reviews, mentoring, engineering standards, sprint planning, and releases; established multi-tenant architecture using PostgreSQL and Redis.',
+      'Led the V2 re-architecture of a large-scale credit lending platform into scalable DDD-based microservices using Node.js, React, PostgreSQL, Kafka, Redis, and Kubernetes across hybrid cloud/on-prem environments.',
+      'Led a 6+ engineer team across architecture, code reviews, mentoring, engineering standards, sprint planning, and releases; designed multi-tenant architecture using PostgreSQL and Redis.',
       'Built an AI-powered RAG assistant using Python, FastAPI, Pydantic, Ollama, pgvector, and embeddings, with structured validation and a guardrail-oriented architecture for controlled and grounded responses.',
       'Optimized PostgreSQL query plans, indexing, and partitioning, reducing critical API response times by 35%.',
     ],
@@ -69,7 +69,7 @@ export const ROLES: readonly Role[] = [
     ],
     highlights: [
       'Architected a connected healthcare platform with a custom smart app collecting patient health metrics, including heart rate and other vital readings, for centralized doctor access.',
-      'Engineered multi-tenant healthcare workflows for controlled access to patient data, doctor profiles, appointments, availability, and scheduling, using Python/FastAPI, Go, Node.js, React, PostgreSQL, Redis, Kafka, and Kubernetes.',
+      'Designed multi-tenant healthcare architecture supporting controlled access to patient data, doctor profiles, appointments, availability, and scheduling using Python/FastAPI, Go, Node.js, React, PostgreSQL, Redis, Kafka, and Kubernetes.',
       'Developed FastAPI-based backend services using Pydantic for request/response validation and schema modeling, integrating PostgreSQL and Redis for healthcare data and high-performance API workflows.',
       'Implemented event-driven architecture using Kafka and the Transactional Outbox Pattern, with secure JWT, RBAC, TOTP MFA, Argon2, refresh-token rotation, and Redis-backed sessions.',
     ],
@@ -164,7 +164,7 @@ export const ROLES: readonly Role[] = [
     domain: 'MarTech & Loyalty Platforms',
     stack: ['Node.js', 'Express.js', 'Angular', 'React.js', 'Node-cache', 'REST APIs'],
     highlights: [
-      'Built reusable Node.js REST APIs and React/Angular applications for a loyalty and rewards platform, supporting reward management, gift cards, and customer engagement workflows, while improving performance through Node-cache and modular backend architecture.',
+      'Built reusable Node.js REST APIs and React/Angular applications, improving performance through Node-cache, modular backend architecture, and reusable components.',
     ],
     focus: ['Reusable REST APIs and admin dashboards with Node-cache optimization'],
   },
@@ -187,7 +187,7 @@ export const ROLES: readonly Role[] = [
       'Smart Contracts',
     ],
     highlights: [
-      'Developed Ethereum smart contracts and decentralized applications using Solidity, Web3.js, Node.js, and React.js, integrating payment gateways and cryptocurrency wallets.',
+      'Developed Ethereum smart contracts and decentralized applications using Solidity, Web3.js, Node.js, and React.js, integrating Stripe, PayPal, and cryptocurrency wallets.',
     ],
     focus: [
       'Ethereum smart contracts in Solidity with Web3.js dApp front-ends',

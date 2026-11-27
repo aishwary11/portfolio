@@ -39,7 +39,7 @@ export function CopyField({ label, value, href, icon }: CopyFieldProps) {
           without having to hit the address exactly. */}
       <a href={href} className="tap-area group min-w-0 flex-1">
         <span className="eyebrow text-clay">{label}</span>
-        <span className="text-paper group-hover:text-chilli mt-1 block truncate font-mono text-sm transition-colors">
+        <span className="text-paper group-hover:text-flame mt-1 block truncate font-mono text-sm transition-colors">
           {value}
         </span>
       </a>
@@ -47,7 +47,7 @@ export function CopyField({ label, value, href, icon }: CopyFieldProps) {
       <button
         type="button"
         onClick={() => copy(value)}
-        className="border-paper/20 text-paper/60 hover:border-paper/60 hover:text-paper grid size-10 shrink-0 place-items-center rounded-full border transition-colors"
+        className="border-paper/20 text-clay hover:border-paper/60 hover:text-paper grid size-10 shrink-0 place-items-center rounded-full border transition-colors"
       >
         {copied ? (
           <Check aria-hidden="true" className="text-mustard size-4" />

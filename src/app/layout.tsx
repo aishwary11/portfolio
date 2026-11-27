@@ -7,7 +7,6 @@ import { Navbar } from '@/components/layout/Navbar';
 import { SkipLink } from '@/components/layout/SkipLink';
 import { PROFILE, SITE_URL } from '@/data/profile';
 import { buildPersonSchema, buildWebSiteSchema } from '@/lib/structured-data';
-import { THEME_INIT_SCRIPT } from '@/lib/theme';
 
 import './globals.css';
 
@@ -122,29 +121,18 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   // Capping or locking zoom fails WCAG 1.4.4.
-  colorScheme: 'dark light',
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f6efe6' },
-    { media: '(prefers-color-scheme: dark)', color: '#16100a' },
-  ],
+  colorScheme: 'dark',
+  themeColor: '#1e140d',
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    /* The init script below sets `class` and `style` on this element before React
-       hydrates, which is a mismatch React should be told to expect. */
     <html
       lang="en"
-      suppressHydrationWarning
       /* Font variables live here, on :root, so the tokens declared in @theme can
          resolve them. */
       className={`${archivo.variable} ${instrumentSerif.variable} ${inter.variable} ${geistMono.variable}`}
     >
-      <head>
-        {/* Blocking on purpose: it has to win the race against first paint, or
-            the page renders in the wrong palette and then corrects itself. */}
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
-      </head>
       <body className="antialiased">
         <div aria-hidden="true" className="grain" />
         <SkipLink />

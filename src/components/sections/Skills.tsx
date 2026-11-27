@@ -28,7 +28,7 @@ export function Skills() {
             className="reveal hairline grid gap-3 border-b py-6 lg:grid-cols-12 lg:gap-8"
           >
             <div className="flex items-baseline gap-3 lg:col-span-4">
-              <span className="text-chilli font-mono text-[0.625rem] tabular-nums">
+              <span className="text-flame font-mono text-[0.625rem] tabular-nums">
                 {String(index + 1).padStart(2, '0')}
               </span>
               <h3 className="font-display text-base font-bold tracking-[-0.03em] sm:text-lg">

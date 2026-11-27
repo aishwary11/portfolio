@@ -34,7 +34,7 @@ export function Hero() {
       />
       <div
         aria-hidden="true"
-        className="from-espresso via-espresso/75 to-espresso/25 absolute inset-0 -z-10 bg-gradient-to-r"
+        className="from-espresso via-espresso/85 to-espresso/40 absolute inset-0 -z-10 bg-gradient-to-r"
       />
       <div
         aria-hidden="true"
@@ -68,7 +68,7 @@ export function Hero() {
             <TypingRoles />
           </div>
 
-          <p className="text-paper/65 mt-6 max-w-xl text-[0.95rem] leading-relaxed">
+          <p className="text-paper mt-6 max-w-xl text-[0.95rem] leading-relaxed">
             {PROFILE.summary}
           </p>
 
@@ -113,18 +113,18 @@ export function Hero() {
                 <p className="text-clay mt-2 font-mono text-[0.625rem] tracking-[0.16em] uppercase">
                   {stat.label}
                 </p>
-                <p className="meta text-paper/35 mt-1 hidden sm:block">{stat.detail}</p>
+                <p className="meta text-clay mt-1 hidden sm:block">{stat.detail}</p>
               </li>
             ))}
           </ul>
 
-          <div className="text-paper/40 mt-8 flex items-center justify-between gap-4 font-mono text-[0.625rem] tracking-[0.2em] uppercase">
+          <div className="text-clay mt-8 flex items-center justify-between gap-4 font-mono text-[0.625rem] tracking-[0.2em] uppercase">
             <span className="inline-flex items-center gap-2">
               Scroll
               <ArrowDown aria-hidden="true" className="size-3" />
             </span>
             <span>
-              01 — 08 <span className="text-chilli mx-2">/</span> {tenure.label}
+              01 — 08 <span className="text-flame mx-2">/</span> {tenure.label}
             </span>
           </div>
         </div>

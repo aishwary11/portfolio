@@ -20,7 +20,7 @@ export const PROFILE = {
   summary:
     'Technical Lead and Senior Backend Engineer with 8+ years building and scaling FinTech, BFSI, healthcare and enterprise platforms. Hands-on with Go, Node.js, Python/FastAPI, Kafka, PostgreSQL, Redis, Kubernetes and AWS, across microservices, distributed systems, event-driven architecture, multi-tenant SaaS, API design and AI-powered RAG.',
   summaryExtended:
-    'Directed 8+ engineers across architecture, technical decisions, code reviews, mentoring, engineering standards, sprint planning and production releases. Experienced in system design, performance optimization, CI/CD, hybrid cloud infrastructure, security, observability and production reliability — with AI-powered RAG assistants built on FastAPI, Pydantic, Ollama, embeddings and pgvector.',
+    'Led 6+ engineers across architecture, technical decisions, code reviews, mentoring, engineering standards, sprint planning and production releases. Experienced in system design, performance optimization, CI/CD, hybrid cloud infrastructure, security, observability and production reliability — with AI-powered RAG assistants built on FastAPI, Pydantic, Ollama, embeddings and pgvector.',
   location: {
     city: 'Mumbai',
     region: 'Maharashtra',
@@ -59,7 +59,7 @@ export const ROTATING_ROLES = [
 export const STATS: readonly Statistic[] = [
   { value: '8+', label: 'Years Engineering', detail: 'Fintech, BFSI & HealthTech platforms' },
   { value: '8', label: 'Companies Shipped For', detail: 'Enterprise & high-growth teams' },
-  { value: '8+', label: 'Engineers Led', detail: 'Architecture, reviews & mentorship' },
+  { value: '6+', label: 'Engineers Led', detail: 'Architecture, reviews & mentorship' },
   { value: '35%', label: 'Faster Critical APIs', detail: 'PostgreSQL tuning at First Credit' },
 ];
 

@@ -22,7 +22,7 @@ export function MobileNav() {
       <button
         type="button"
         popoverTarget={POPOVER_ID}
-        className="hairline text-muted hover:text-chilli grid size-10 place-items-center rounded-full border transition-colors lg:hidden"
+        className="hairline text-muted hover:text-flame grid size-10 place-items-center rounded-full border transition-colors lg:hidden"
       >
         <Menu aria-hidden="true" className="size-4" />
         <span className="sr-only">Open navigation</span>
@@ -35,7 +35,7 @@ export function MobileNav() {
             type="button"
             popoverTarget={POPOVER_ID}
             popoverTargetAction="hide"
-            className="tap-area text-muted hover:text-chilli grid size-9 place-items-center rounded-full"
+            className="tap-area text-muted hover:text-flame grid size-9 place-items-center rounded-full"
           >
             <X aria-hidden="true" className="size-4" />
             <span className="sr-only">Close navigation</span>
@@ -50,7 +50,7 @@ export function MobileNav() {
                 onClick={() => menu.current?.hidePopover()}
                 className="tap-area flex items-baseline gap-3 px-2 py-3"
               >
-                <span className="text-chilli font-mono text-[0.625rem] tabular-nums">
+                <span className="text-flame font-mono text-[0.625rem] tabular-nums">
                   {String(index + 1).padStart(2, '0')}
                 </span>
                 <span className="font-display text-lg font-bold tracking-[-0.03em]">

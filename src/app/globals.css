@@ -15,12 +15,16 @@
   --font-serif: var(--font-instrument-serif), Georgia, 'Times New Roman', serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
+  --color-coffee: #1e140d;
   --color-paper: #f6efe6;
   --color-paper-raised: #fcf7f1;
   --color-espresso: #16100a;
   --color-espresso-raised: #241812;
   --color-clay: #c9a58b;
   --color-chilli: #c8102e;
+  /* Chilli is a fill colour on this ground; flame is the same hue lightened to
+     clear 4.5:1 on coffee, for numerals, links and small accents. */
+  --color-flame: #e5566a;
   --color-mustard: #e8b84b;
 }
 
@@ -29,27 +33,24 @@
      disclosures animate without measuring anything in JavaScript. */
   interpolate-size: allow-keywords;
   --ease-editorial: cubic-bezier(0.19, 1, 0.22, 1);
-  /* Hairline that reads on either ground. */
-  --rule: light-dark(rgb(22 16 10 / 0.16), rgb(246 239 230 / 0.16));
+  /* Hairlines are cream on the coffee ground: dividers, chip edges, button
+     outlines. Enough weight to see without cutting the page up. */
+  --rule: rgb(246 239 230 / 0.36);
 }
 
 html {
   scroll-behavior: smooth;
-  /* `color-scheme` is the switch `light-dark()` reads from, so the component
-     layer needs no `dark:` variants for its core colours. */
-  color-scheme: light;
-  background-color: var(--color-paper);
+  /* One ground, always: coffee. Declaring the scheme dark makes every
+     `light-dark()` token below resolve to its cream-on-dark value, so no
+     component needs a `dark:` variant. */
+  color-scheme: dark;
+  background-color: var(--color-coffee);
   -webkit-text-size-adjust: 100%;
 }
 
-html.dark {
-  color-scheme: dark;
-  background-color: var(--color-espresso);
-}
-
 body {
-  background-color: light-dark(var(--color-paper), var(--color-espresso));
-  color: light-dark(#2b1d14, #ede1d2);
+  background-color: var(--color-coffee);
+  color: #ede1d2; /* 13.4:1 on coffee */
   font-synthesis-weight: none;
   text-rendering: optimizeLegibility;
 }
@@ -177,22 +178,24 @@ li {
     display: inline-flex;
     align-items: center;
     gap: 0.375rem;
-    border: 1px solid var(--rule);
+    /* A touch stronger than the section hairlines: a chip edge has to be seen to
+       separate one technology from the next. */
+    border: 1px solid rgb(246 239 230 / 0.38);
     border-radius: 999px;
     padding: 0.1875rem 0.5625rem;
     font-family: var(--font-mono);
     font-size: 0.625rem;
     line-height: 1.5;
     letter-spacing: 0.02em;
-    color: light-dark(#5c4a3a, #c3b09b);
+    color: #d8c6b2; /* 9.4:1 on coffee */
     transition:
       border-color 180ms ease,
       color 180ms ease;
   }
 
   .chip:hover {
-    border-color: color-mix(in oklab, var(--color-chilli) 55%, transparent);
-    color: light-dark(var(--color-espresso), var(--color-paper));
+    border-color: color-mix(in oklab, var(--color-flame) 70%, transparent);
+    color: var(--color-paper);
   }
 
   .btn {
@@ -222,9 +225,11 @@ li {
     color: var(--color-paper);
   }
 
+  /* Espresso is too close to the page ground to read as a hover, so the
+     primary button inverts to cream instead. */
   .btn-primary:hover {
-    background-color: var(--color-espresso);
-    color: var(--color-paper);
+    background-color: var(--color-paper);
+    color: var(--color-espresso);
   }
 
   .btn-paper {
@@ -274,15 +279,10 @@ li {
     inset: 0;
     z-index: 60;
     pointer-events: none;
-    opacity: 0.22;
-    mix-blend-mode: multiply;
+    opacity: 0.3;
+    mix-blend-mode: soft-light;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
     background-size: 180px 180px;
-  }
-
-  .dark .grain {
-    mix-blend-mode: soft-light;
-    opacity: 0.5;
   }
 }
 

@@ -59,10 +59,10 @@ export function Footer() {
                   <li key={link.href}>
                     <a
                       href={link.href}
-                      className="tap-area text-paper/65 hover:text-paper inline-flex items-center gap-1 text-sm transition-colors"
+                      className="tap-area text-clay hover:text-paper inline-flex items-center gap-1 text-sm transition-colors"
                     >
                       {link.label}
-                      <ArrowUpRight aria-hidden="true" className="text-chilli size-3" />
+                      <ArrowUpRight aria-hidden="true" className="text-flame size-3" />
                     </a>
                   </li>
                 ))}
@@ -77,7 +77,7 @@ export function Footer() {
                     href={PROFILE.links.linkedin}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="tap-area text-paper/65 hover:text-paper text-sm transition-colors"
+                    className="tap-area text-clay hover:text-paper text-sm transition-colors"
                   >
                     LinkedIn
                   </a>
@@ -87,7 +87,7 @@ export function Footer() {
                     href={PROFILE.links.github}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="tap-area text-paper/65 hover:text-paper text-sm transition-colors"
+                    className="tap-area text-clay hover:text-paper text-sm transition-colors"
                   >
                     GitHub
                   </a>
@@ -95,7 +95,7 @@ export function Footer() {
                 <li>
                   <a
                     href={`mailto:${PROFILE.email}`}
-                    className="tap-area text-paper/65 hover:text-paper text-sm break-all transition-colors"
+                    className="tap-area text-clay hover:text-paper text-sm break-all transition-colors"
                   >
                     {PROFILE.email}
                   </a>
@@ -106,12 +106,12 @@ export function Footer() {
         </div>
 
         <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <p className="meta text-paper/40">
+          <p className="meta text-clay">
             © {new Date().getFullYear()} {PROFILE.name}. {PROFILE.location.city}, IN.
           </p>
           <a
             href="#top"
-            className="tap-area meta text-paper/50 hover:text-paper inline-flex items-center gap-2 transition-colors"
+            className="tap-area meta text-clay hover:text-paper inline-flex items-center gap-2 transition-colors"
           >
             Back to top
             <ArrowUp aria-hidden="true" className="size-3.5" />

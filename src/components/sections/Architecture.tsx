@@ -1,4 +1,4 @@
-import { ArchitectureGraph } from '@/components/sections/ArchitectureGraph';
+import { PlatformDimensions } from '@/components/sections/PlatformDimensions';
 import { ChapterBanner } from '@/components/ui/ChapterBanner';
 import { ARCHITECTURE_PILLARS } from '@/data/architecture';
 
@@ -34,7 +34,7 @@ export function Architecture() {
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-3">
             <p className="eyebrow">
-              <span className="text-chilli tabular-nums">02</span>
+              <span className="text-flame tabular-nums">02</span>
               <span aria-hidden="true" className="h-px w-5 bg-current opacity-40" />
               The pillars
             </p>
@@ -51,7 +51,7 @@ export function Architecture() {
                 className="reveal hairline grid gap-3 border-b py-7 sm:gap-4 lg:grid-cols-12"
               >
                 <div className="lg:col-span-1">
-                  <span className="text-chilli font-mono text-[0.625rem] tabular-nums">
+                  <span className="text-flame font-mono text-[0.625rem] tabular-nums">
                     {String(index + 1).padStart(2, '0')}
                   </span>
                 </div>
@@ -82,7 +82,7 @@ export function Architecture() {
         </div>
 
         <div className="mt-16">
-          <ArchitectureGraph />
+          <PlatformDimensions />
         </div>
       </div>
     </section>

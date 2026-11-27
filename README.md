@@ -15,21 +15,31 @@ statically rendered, built from a typed copy of the resume.
 | Language   | TypeScript 5.9, `strict`                                      |
 | Styling    | Tailwind CSS 4 — CSS-first config, no `tailwind.config.js`    |
 | Type       | Archivo, Instrument Serif, Inter, Geist Mono via `next/font`  |
+| 3D         | three.js, imported dynamically below the fold                 |
 | Lint       | ESLint 10 flat config, `next/core-web-vitals` + SonarJS rules |
 | Formatting | Prettier with the Tailwind class-sorting plugin               |
 
 ## Design
 
-The page is set like an editorial magazine rather than a dashboard. Cream paper
-(`#f6efe6`) carries the reading chapters, espresso (`#16100a`) frames the
-photographic ones, and chilli red (`#c8102e`) is spent only on chapter
-numerals, links and the live dot. Archivo sets the headlines, Instrument Serif
+The page is set like an editorial magazine rather than a dashboard. A deep
+coffee ground (`#1e140d`) carries the whole page, cream (`#f6efe6`) is the ink
+and the photographic bands, chilli red (`#c8102e`) fills the buttons, and a
+lighter flame (`#e0475a`) carries small accents — chapter numerals, links, the
+hover state — so they clear 4.5:1 on coffee. Archivo sets the headlines, Instrument Serif
 italic carries the one emphasised word inside each of them, Inter is the body
 face and Geist Mono every label, date and count.
 
 Photography lives in `public/images` — a laptop-led hero, a monitor macro for
 the Architecture chapter, a workspace still for About and a dusk city for
 Contact — all in the same warm grade so the page has one light source.
+
+The Architecture chapter closes on a three.js diagram: the four platform layers
+as an exploded stack of planes, each system placed on the plane it belongs to.
+It tilts with the pointer and separates as it scrolls, and holds still under
+`prefers-reduced-motion`. three.js is fetched only once the figure nears the
+viewport, and the render loop is cancelled when it leaves, so it is never part
+of the initial load. The layer index under the canvas is the real content, so
+nothing depends on WebGL.
 
 ## Getting started
 
@@ -85,35 +95,35 @@ build failure rather than a blank space on the page.
 src/
 ├─ app/          Route, metadata, and the generated OG image
 │  ├─ page.tsx           the single page — composes the sections
-│  ├─ layout.tsx         shell, fonts, theme bootstrap, JSON-LD
+│  ├─ layout.tsx         shell, fonts, JSON-LD
 │  ├─ globals.css        Tailwind theme + component layer
 │  ├─ opengraph-image.tsx  social card, rendered at build time
 │  └─ manifest.ts, robots.ts, sitemap.ts
 ├─ components/
-│  ├─ layout/    Navbar, MobileNav, Footer, ThemeToggle, SkipLink, Marquee
+│  ├─ layout/    Navbar, MobileNav, Footer, SkipLink, Marquee
 │  ├─ sections/  One component per resume section
 │  └─ ui/        Section chapter frame, ChapterBanner and Tag
 ├─ data/         The resume, as typed data
 ├─ hooks/        Client-only hooks
-├─ lib/          Tenure maths, structured data, theme constants, `cn`
+├─ lib/          Tenure maths, structured data, `cn`
 └─ types/        Shared resume types
 ```
 
 ## Notable decisions
 
-**Server Components by default.** Only four leaves are client components — the
-theme switch, the mobile menu, the typed role line and the copy buttons. Scroll
-reveals, the reading-progress bar and the expandable role details are all native
-CSS and HTML, so they cost no JavaScript.
+**Server Components by default.** Only a few leaves are client components — the
+mobile menu, the typed role line, the copy buttons, the stat counters and the 3D
+platform diagram. Scroll reveals, the reading-progress bar and the expandable
+role details are all native CSS and HTML, so they cost no JavaScript.
 
 **Tenure is computed, not written down.** `src/lib/tenure.ts` derives years of
 experience from a start date, so the numbers never go stale. The page sets
 `revalidate = 86_400` so a long-lived deployment recomputes them daily.
 
-**The theme is resolved before first paint.** A small blocking script from
-`src/lib/theme.ts` reads the stored preference and sets the class on `<html>`,
-which is what keeps a dark-mode visitor from seeing a white flash. The toggle
-itself is progressive enhancement on top of that.
+**One palette, no switch.** The page is always the coffee ground, and
+`color-scheme: dark` is declared so every `light-dark()` token resolves to its
+cream-on-dark value. There is no stored preference, no pre-paint script and no
+toggle, so the first frame is the final frame.
 
 **Modern CSS over JavaScript.** Scroll-driven animations
 (`animation-timeline`), `light-dark()`, `interpolate-size`,

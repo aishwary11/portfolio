@@ -4,21 +4,21 @@
   },
   "dependencies": {
     "clsx": "^2.1.1",
-    "d3-force": "^3.0.1",
     "lucide-react": "^1.82.0",
     "next": "^16.4.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-icons": "^5.7.0",
-    "tailwind-merge": "^3.7.1"
+    "tailwind-merge": "^3.7.1",
+    "three": "^0.187.0"
   },
   "description": "Portfolio of Aishwary Shah — Technical Lead and Backend Architect.",
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
-    "@types/d3-force": "^3.0.10",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
     "babel-plugin-react-compiler": "^1.0.0",
     "eslint": "^10.15.0",
     "eslint-config-next": "^16.4.6",

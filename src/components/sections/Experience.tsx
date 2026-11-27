@@ -49,7 +49,7 @@ export function Experience() {
                 {role.title}
               </h3>
               <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-2">
-                <span className="font-display text-chilli text-sm font-semibold">
+                <span className="font-display text-flame text-sm font-semibold">
                   {role.company}
                 </span>
                 <span className="chip">{role.domain}</span>
@@ -80,7 +80,7 @@ export function Experience() {
               ) : null}
 
               <details className="group hairline mt-6 border-t pt-4">
-                <summary className="hover:text-chilli flex items-center justify-between gap-4 text-sm font-semibold transition-colors">
+                <summary className="hover:text-flame flex items-center justify-between gap-4 text-sm font-semibold transition-colors">
                   <span>
                     Responsibilities
                     <span className="meta ml-2 tabular-nums">{role.highlights.length}</span>

@@ -38,7 +38,7 @@ export function Contact() {
 
       <div className="mx-auto max-w-[1400px] px-5 py-20 sm:px-8 lg:px-10 lg:py-28">
         <p className="eyebrow text-clay">
-          <span className="text-chilli tabular-nums">07</span>
+          <span className="text-flame tabular-nums">07</span>
           <span aria-hidden="true" className="h-px w-5 bg-current opacity-40" />
           Contact
         </p>
@@ -62,7 +62,7 @@ export function Contact() {
               icon={<Phone size={17} />}
             />
 
-            <p className="text-paper/60 mt-6 flex items-start gap-2.5 text-sm leading-relaxed">
+            <p className="text-clay mt-6 flex items-start gap-2.5 text-sm leading-relaxed">
               <MapPin aria-hidden="true" className="text-clay mt-0.5 size-4 shrink-0" />
               <span>
                 {PROFILE.location.formatted}
@@ -93,13 +93,13 @@ export function Contact() {
                     href={profile.href}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="group border-paper/15 text-paper/75 hover:text-paper flex items-center gap-3 border-b py-4 text-sm font-medium transition-colors"
+                    className="group border-paper/15 text-paper/90 hover:text-paper flex items-center gap-3 border-b py-4 text-sm font-medium transition-colors"
                   >
                     <profile.icon aria-hidden="true" className="text-clay size-4 shrink-0" />
                     {profile.label}
                     <ArrowUpRight
                       aria-hidden="true"
-                      className="text-paper/40 ml-auto size-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      className="text-clay ml-auto size-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     />
                   </a>
                 </li>
@@ -108,19 +108,19 @@ export function Contact() {
                 <a
                   href={PROFILE.resumePath}
                   download
-                  className="group border-paper/15 text-paper/75 hover:text-paper flex items-center gap-3 border-b py-4 text-sm font-medium transition-colors"
+                  className="group border-paper/15 text-paper/90 hover:text-paper flex items-center gap-3 border-b py-4 text-sm font-medium transition-colors"
                 >
                   <Download aria-hidden="true" className="text-clay size-4 shrink-0" />
                   Resume — PDF
                   <ArrowUpRight
                     aria-hidden="true"
-                    className="text-paper/40 ml-auto size-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    className="text-clay ml-auto size-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   />
                 </a>
               </li>
             </ul>
 
-            <p className="meta text-paper/40 mt-6">
+            <p className="meta text-clay mt-6">
               {PROFILE.location.city}, India · usually replies within a day
             </p>
           </div>

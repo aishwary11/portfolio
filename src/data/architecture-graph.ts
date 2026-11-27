@@ -1,10 +1,10 @@
 /**
- * Platform topology for the force-directed graph in the Architecture section.
+ * Platform layers for the 3D diagram in the Architecture section.
  *
  * Every node is a system the resume names and every link is a dependency those
  * roles describe — a map of the work, not an invention. Groups reuse the four
- * pillar colours from `architecture.ts`, so the graph and the cards read as one
- * system.
+ * pillar colours from `architecture.ts`, so the diagram and the cards read as
+ * one system.
  */
 
 export type GraphGroup = 'edge' | 'service' | 'data' | 'ai';

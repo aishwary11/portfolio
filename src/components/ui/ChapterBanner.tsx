@@ -51,7 +51,7 @@ export function ChapterBanner({
           >
             {title}
           </h2>
-          <p className="text-paper/60 mt-4 max-w-xl text-sm leading-relaxed">{caption}</p>
+          <p className="text-clay mt-4 max-w-xl text-sm leading-relaxed">{caption}</p>
         </div>
       </div>
     </div>

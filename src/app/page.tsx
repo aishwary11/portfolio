@@ -16,10 +16,10 @@ import { Marquee } from '@/components/layout/Marquee';
 export const revalidate = 86_400;
 
 /**
- * Every section here is a Server Component. Only four leaves ship JavaScript —
- * the theme switch, the mobile menu, the typed role line and the copy buttons —
- * because the reveals, the progress bar and the disclosures are native CSS and
- * HTML.
+ * Every section here is a Server Component. Only a few leaves ship JavaScript —
+ * the mobile menu, the typed role line, the copy buttons, the stat counters and
+ * the 3D platform diagram — because the reveals, the progress bar and the
+ * disclosures are native CSS and HTML.
  */
 export default function HomePage() {
   return (

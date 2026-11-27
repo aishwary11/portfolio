@@ -44,7 +44,7 @@ export function Section({
         <header className="reveal hairline border-t pt-5">
           <div className="grid gap-x-8 gap-y-5 lg:grid-cols-12">
             <p className="eyebrow lg:col-span-3">
-              <span className="text-chilli tabular-nums">{String(index).padStart(2, '0')}</span>
+              <span className="text-flame tabular-nums">{String(index).padStart(2, '0')}</span>
               <span aria-hidden="true" className="h-px w-5 bg-current opacity-40" />
               {eyebrow}
             </p>

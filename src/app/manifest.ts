@@ -14,7 +14,7 @@ export default function manifest(): MetadataRoute.Manifest {
     description: PROFILE.summary,
     start_url: '/',
     display: 'standalone',
-    background_color: '#f6efe6',
+    background_color: '#1e140d',
     theme_color: '#c8102e',
     orientation: 'portrait-primary',
     categories: ['business', 'productivity'],
