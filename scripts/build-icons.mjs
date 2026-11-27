@@ -8,7 +8,12 @@
  *   public/icon-512.png          browser / manifest
  *   public/icon-maskable-512.png Android, mark inset into the 80% safe zone
  *   public/apple-icon.png        iOS home screen, full-bleed square
- *   src/app/favicon.ico          legacy browsers, 16/32/48
+ *   src/app/favicon.ico          legacy browsers, 16/32/48 small variant
+ *
+ * The 16 and 32 px entries use a separate optical size: a wider, heavier A and
+ * no flame dot at 16, because the dot only survives as a stray red speck at
+ * that size and the default 37px stroke disappears into the espresso ground.
+ * From 48 px up the mark is the same drawing as the SVG.
  *
  * Run with `npm run icons` after changing the colours or the letter.
  */
@@ -35,11 +40,28 @@ const MARK = `
   </g>
   <circle cx="405" cy="107" r="24" fill="${FLAME}" />`;
 
+/**
+ * Optical size for the .ico's 1x entries. Same 512 box, but the letter is
+ * widened and the strokes thickened so the A still resolves one pixel wide at
+ * 16 px; the dot is dropped at 16 and enlarged at 32 to stay a circle.
+ */
+function smallMark(stroke, dotRadius) {
+  const dot = dotRadius
+    ? '<circle cx="404" cy="110" r="' + dotRadius + '" fill="' + FLAME + '" />\n  '
+    : '';
+  return `
+  <g stroke="${CREAM}" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M 128 398 L 256 114 L 384 398" />
+    <path d="M 182 292 L 330 292" />
+  </g>
+  ${dot}`;
+}
+
 /** `rx` 0 gives the full-bleed square iOS and maskable icons expect. */
-function icon({ rx = 116, scale = 1 } = {}) {
+function icon({ rx = 116, scale = 1, mark = MARK } = {}) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <rect width="512" height="512"${rx ? ` rx="${rx}"` : ''} fill="${COFFEE}" />
-  <g transform="translate(256 256) scale(${scale}) translate(-256 -256)">${MARK}</g>
+  <g transform="translate(256 256) scale(${scale}) translate(-256 -256)">${mark}</g>
 </svg>
 `;
 }
@@ -47,6 +69,8 @@ function icon({ rx = 116, scale = 1 } = {}) {
 const rounded = icon({ rx: 116 });
 const square = icon({ rx: 0 });
 const maskable = icon({ rx: 0, scale: 0.74 });
+const small16 = icon({ mark: smallMark(68, 0) });
+const small32 = icon({ mark: smallMark(58, 34) });
 
 const render = (source, size) => sharp(Buffer.from(source)).resize(size, size).png().toBuffer();
 
@@ -54,8 +78,8 @@ const render = (source, size) => sharp(Buffer.from(source)).resize(size, size).p
  * ICO container holding PNG data, which every browser since Vista reads.
  * The directory entry needs explicit byte offsets, hence the manual assembly.
  */
-async function buildIco(sizes) {
-  const images = await Promise.all(sizes.map((size) => render(rounded, size)));
+async function buildIco(entries) {
+  const images = await Promise.all(entries.map(([size, source]) => render(source, size)));
 
   const header = Buffer.alloc(6);
   header.writeUInt16LE(0, 0); // reserved
@@ -63,8 +87,8 @@ async function buildIco(sizes) {
   header.writeUInt16LE(images.length, 4);
 
   let offset = 6 + images.length * 16;
-  const entries = images.map((image, index) => {
-    const size = sizes[index];
+  const directory = images.map((image, index) => {
+    const size = entries[index][0];
     const entry = Buffer.alloc(16);
     entry.writeUInt8(size >= 256 ? 0 : size, 0); // 0 means 256
     entry.writeUInt8(size >= 256 ? 0 : size, 1);
@@ -78,7 +102,7 @@ async function buildIco(sizes) {
     return entry;
   });
 
-  return Buffer.concat([header, ...entries, ...images]);
+  return Buffer.concat([header, ...directory, ...images]);
 }
 
 const outputs = [
@@ -86,7 +110,14 @@ const outputs = [
   ['public/icon-512.png', await render(rounded, 512)],
   ['public/icon-maskable-512.png', await render(maskable, 512)],
   ['public/apple-icon.png', await render(square, 180)],
-  ['src/app/favicon.ico', await buildIco([16, 32, 48])],
+  [
+    'src/app/favicon.ico',
+    await buildIco([
+      [16, small16],
+      [32, small32],
+      [48, rounded],
+    ]),
+  ],
 ];
 
 for (const [file, contents] of outputs) {
