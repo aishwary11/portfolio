@@ -11,7 +11,15 @@ import tseslint from 'typescript-eslint';
  */
 const eslintConfig = [
   {
-    ignores: ['.next/**', 'out/**', 'build/**', 'coverage/**', 'next-env.d.ts', '*.tsbuildinfo'],
+    ignores: [
+      '.next/**',
+      'out/**',
+      'build/**',
+      'coverage/**',
+      'next-env.d.ts',
+      '*.tsbuildinfo',
+      '.freebuff/**',
+    ],
   },
 
   ...next,

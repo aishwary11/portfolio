@@ -67,6 +67,7 @@ The site is served at http://localhost:3000.
 | `npm run lint:fix`     | ESLint with autofix                            |
 | `npm run format`       | Write Prettier formatting                      |
 | `npm run format:check` | Check formatting without writing               |
+| `npm run icons`        | Regenerate every favicon and app icon          |
 | `npm run verify`       | All four gates in the order CI runs them       |
 
 Run `npm run verify` before pushing — it is exactly what
