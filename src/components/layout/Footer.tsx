@@ -1,84 +1,121 @@
-import { Download, Mail } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Download, Mail } from 'lucide-react';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
 
 import { NAV_LINKS, PROFILE } from '@/data/profile';
 
 /**
- * Closing frame: quick navigation, the two actions a reader is most likely to
- * want (email, resume), and the meta row.
- *
- * Also provides the scroll room the last section's reveal animation needs to
- * complete its range before the document runs out of scroll.
+ * Closing frame, set on espresso so the page ends inside the same photographic
+ * dark it opened in. It carries the wordmark, the two actions a reader is most
+ * likely to want, and the full index.
  */
 export function Footer() {
   return (
-    <footer className="hairline border-t px-6 py-12">
-      <div className="mx-auto max-w-6xl">
-        <div className="flex flex-col justify-between gap-10 sm:flex-row sm:items-start">
-          <div>
-            <a href="#top" className="tap-area group inline-flex items-center gap-3">
-              <span className="grid size-8 place-items-center rounded-lg border border-indigo-500/40 bg-indigo-500/10 font-mono text-xs font-semibold text-indigo-600 dark:text-indigo-300">
-                {PROFILE.initials}
-              </span>
-              <span className="text-sm font-semibold tracking-tight text-slate-900 dark:text-white">
-                {PROFILE.name}
-              </span>
-              <span className="sr-only">Back to top</span>
-            </a>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-              {PROFILE.availability}.
+    <footer className="bg-espresso text-paper relative overflow-hidden px-5 pt-16 pb-8 sm:px-8 lg:px-10">
+      <div className="mx-auto max-w-[1400px]">
+        <div className="border-paper/15 grid gap-12 border-b pb-12 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <p className="eyebrow text-clay">Aishwary Shah — {PROFILE.location.city}, India</p>
+            <p className="mt-5 max-w-xl text-[clamp(1.75rem,3.4vw,2.75rem)] leading-[1.02] font-extrabold tracking-[-0.045em]">
+              Backend systems,
+              <br />
+              <span className="serif text-clay">built to hold.</span>
             </p>
 
-            <div className="mt-5 flex flex-wrap items-center gap-2.5">
-              <a
-                href={`mailto:${PROFILE.email}`}
-                className="surface-interactive inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-200"
-              >
-                <Mail aria-hidden="true" className="size-3.5 text-indigo-500" />
+            <div className="mt-8 flex flex-wrap items-center gap-2.5">
+              <a href={`mailto:${PROFILE.email}`} className="btn btn-primary">
+                <Mail aria-hidden="true" className="size-4" />
                 Email
               </a>
-              <a
-                href={PROFILE.resumePath}
-                download
-                className="surface-interactive inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-200"
-              >
-                <Download aria-hidden="true" className="size-3.5 text-indigo-500" />
+              <a href={PROFILE.resumePath} download className="btn btn-paper">
+                <Download aria-hidden="true" className="size-4" />
                 Resume
+              </a>
+              <a
+                href={PROFILE.links.linkedin}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="border-paper/25 text-paper/80 hover:border-paper hover:text-paper grid size-11 place-items-center rounded-full border transition-colors"
+              >
+                <FaLinkedin aria-hidden="true" className="size-4" />
+                <span className="sr-only">LinkedIn profile</span>
+              </a>
+              <a
+                href={PROFILE.links.github}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="border-paper/25 text-paper/80 hover:border-paper hover:text-paper grid size-11 place-items-center rounded-full border transition-colors"
+              >
+                <FaGithub aria-hidden="true" className="size-4" />
+                <span className="sr-only">GitHub profile</span>
               </a>
             </div>
           </div>
 
-          <nav aria-label="Footer">
-            <p className="eyebrow">Sections</p>
-            <ul className="mt-4 grid grid-cols-2 gap-x-14 gap-y-1.5">
-              {NAV_LINKS.map((link) => (
-                <li key={link.href}>
+          <div className="grid grid-cols-2 gap-8 lg:col-span-5">
+            <nav aria-label="Footer">
+              <p className="eyebrow text-clay">Index</p>
+              <ul className="mt-4 space-y-2">
+                {NAV_LINKS.map((link) => (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      className="tap-area text-paper/65 hover:text-paper inline-flex items-center gap-1 text-sm transition-colors"
+                    >
+                      {link.label}
+                      <ArrowUpRight aria-hidden="true" className="text-chilli size-3" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <div>
+              <p className="eyebrow text-clay">Elsewhere</p>
+              <ul className="mt-4 space-y-2">
+                <li>
                   <a
-                    href={link.href}
-                    className="tap-area text-sm text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                    href={PROFILE.links.linkedin}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="tap-area text-paper/65 hover:text-paper text-sm transition-colors"
                   >
-                    {link.label}
+                    LinkedIn
                   </a>
                 </li>
-              ))}
-            </ul>
-          </nav>
+                <li>
+                  <a
+                    href={PROFILE.links.github}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="tap-area text-paper/65 hover:text-paper text-sm transition-colors"
+                  >
+                    GitHub
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={`mailto:${PROFILE.email}`}
+                    className="tap-area text-paper/65 hover:text-paper text-sm break-all transition-colors"
+                  >
+                    {PROFILE.email}
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
 
-        <div className="hairline mt-10 flex flex-col gap-3 border-t pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="meta">
-            {PROFILE.name} · {PROFILE.title}
+        <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="meta text-paper/40">
+            © {new Date().getFullYear()} {PROFILE.name}. {PROFILE.location.city}, IN.
           </p>
-          <p className="meta">
-            Built with Next.js, React and Tailwind CSS ·{' '}
-            <a
-              href={PROFILE.links.github}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="tap-area hover:text-indigo-500"
-            >
-              Source
-            </a>
-          </p>
+          <a
+            href="#top"
+            className="tap-area meta text-paper/50 hover:text-paper inline-flex items-center gap-2 transition-colors"
+          >
+            Back to top
+            <ArrowUp aria-hidden="true" className="size-3.5" />
+          </a>
         </div>
       </div>
     </footer>

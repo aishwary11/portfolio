@@ -5,32 +5,34 @@ import { ThemeToggle } from '@/components/layout/ThemeToggle';
 import { NAV_LINKS, PROFILE } from '@/data/profile';
 
 /**
- * Fixed site header.
+ * Floating site header.
  *
- * The frosted background on scroll is a CSS scroll-driven animation, not a
- * scroll listener, so this stays a Server Component — only the theme switch and
+ * A paper capsule rather than a full-width bar: it keeps its contrast over the
+ * photographic hero and over every paper chapter without a scroll listener,
+ * which is what lets this stay a Server Component. Only the theme switch and
  * the mobile menu ship JavaScript.
  */
 export function Navbar() {
   return (
-    <header className="site-nav fixed inset-x-0 top-0 z-50">
-      <nav aria-label="Primary" className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-6">
-        <a href="#top" className="group tap flex items-center gap-3">
-          <span className="grid size-8 place-items-center rounded-lg border border-indigo-500/40 bg-indigo-500/10 font-mono text-xs font-semibold text-indigo-600 dark:text-indigo-300">
-            {PROFILE.initials}
-          </span>
-          <span className="hidden text-sm font-semibold tracking-tight text-slate-900 sm:block dark:text-white">
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
+      <nav
+        aria-label="Primary"
+        className="hairline bg-paper/85 dark:bg-espresso/80 mx-auto flex h-14 max-w-[1400px] items-center gap-3 rounded-full border px-2.5 backdrop-blur-xl sm:px-3"
+      >
+        <a href="#top" className="tap flex items-center gap-2.5 rounded-full pr-2 pl-1.5">
+          <span aria-hidden="true" className="bg-chilli size-2 rounded-full" />
+          <span className="font-display text-[0.8125rem] font-extrabold tracking-[-0.03em]">
             {PROFILE.name}
           </span>
           <span className="sr-only">Back to top</span>
         </a>
 
-        <ul className="mx-auto hidden items-center gap-1 lg:flex">
+        <ul className="mx-auto hidden items-center gap-6 lg:flex">
           {NAV_LINKS.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
-                className="tap-area rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                className="tap-area text-muted hover:text-chilli font-mono text-[0.625rem] tracking-[0.18em] uppercase transition-colors"
               >
                 {link.label}
               </a>
@@ -42,7 +44,7 @@ export function Navbar() {
           <a
             href={PROFILE.resumePath}
             download
-            className="tap-area hidden items-center gap-2 rounded-lg bg-slate-900 px-3.5 py-2 text-sm font-medium text-white transition-colors hover:bg-slate-700 sm:inline-flex dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200"
+            className="btn btn-primary hidden !px-4 !py-2.5 !text-[0.6875rem] sm:inline-flex"
           >
             <Download aria-hidden="true" className="size-3.5" />
             Resume

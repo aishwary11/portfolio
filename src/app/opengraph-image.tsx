@@ -10,8 +10,8 @@ export const contentType = 'image/png';
 /**
  * Social preview card, generated at build time.
  *
- * Mirrors the hero's structure — name, role, then credentials as data — so a
- * link preview and the page itself read as the same design.
+ * The same three ingredients as the masthead — paper ground, oversized name, a
+ * single red rule — so a link preview and the page read as one design.
  *
  * Satori is not a browser: it requires an explicit `display` on any element with
  * more than one child, and adjacent text nodes count. Every string below is
@@ -19,7 +19,6 @@ export const contentType = 'image/png';
  */
 export default function OpengraphImage() {
   const tenure = computeTenure(CAREER_START);
-
   const credentials = [tenure.label, 'Go · Node.js · Python', 'Kafka · PostgreSQL', 'Kubernetes'];
 
   return new ImageResponse(
@@ -30,48 +29,23 @@ export default function OpengraphImage() {
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
-        background: '#000000',
+        backgroundColor: '#f6efe6',
+        color: '#16100a',
         padding: 72,
-        // A single wash, echoing the page's ambient background.
-        backgroundImage:
-          'radial-gradient(900px 500px at 12% -10%, rgba(99,102,241,0.28), transparent), radial-gradient(700px 420px at 105% 60%, rgba(139,92,246,0.22), transparent)',
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-        <div
-          style={{
-            width: 44,
-            height: 44,
-            borderRadius: 12,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            background: 'linear-gradient(135deg, #6366F1, #8B5CF6 55%, #22D3EE)',
-            color: '#fff',
-            fontSize: 20,
-            fontWeight: 700,
-          }}
-        >
-          {PROFILE.initials}
-        </div>
-        <div style={{ color: '#22D3EE', fontSize: 20, letterSpacing: 3 }}>
-          {PROFILE.availability.toUpperCase()}
+        <div style={{ width: 10, height: 10, borderRadius: 999, backgroundColor: '#c8102e' }} />
+        <div style={{ fontSize: 20, letterSpacing: 4, color: '#7a6350' }}>
+          {`PORTFOLIO — 2026 · ${PROFILE.location.city.toUpperCase()}`}
         </div>
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column' }}>
-        <div
-          style={{
-            color: '#ffffff',
-            fontSize: 96,
-            fontWeight: 700,
-            letterSpacing: -3,
-            lineHeight: 1.05,
-          }}
-        >
+        <div style={{ fontSize: 104, fontWeight: 700, letterSpacing: -4, lineHeight: 1 }}>
           {PROFILE.name}
         </div>
-        <div style={{ color: '#a5b4fc', fontSize: 36, marginTop: 12 }}>
+        <div style={{ fontSize: 34, marginTop: 18, color: '#6b5745' }}>
           {`${PROFILE.title} · Backend Architect`}
         </div>
       </div>
@@ -80,10 +54,10 @@ export default function OpengraphImage() {
         style={{
           display: 'flex',
           gap: 40,
-          borderTop: '1px solid rgba(255,255,255,0.12)',
+          borderTop: '1px solid rgba(22,16,10,0.18)',
           paddingTop: 28,
-          color: '#94a3b8',
-          fontSize: 24,
+          color: '#6b5745',
+          fontSize: 23,
         }}
       >
         {credentials.map((credential) => (

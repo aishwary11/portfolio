@@ -17,7 +17,7 @@ const ArchitectureGraphCanvas = dynamic(() => import('./ArchitectureGraphCanvas'
 function GraphSkeleton() {
   return (
     <div className="surface w-full p-4 sm:p-6" aria-hidden="true">
-      <div className="h-[17rem] animate-pulse rounded-xl bg-slate-900/4 sm:h-[24rem] dark:bg-white/4" />
+      <div className="bg-espresso/5 dark:bg-paper/5 h-[17rem] animate-pulse rounded-xs sm:h-[24rem]" />
     </div>
   );
 }

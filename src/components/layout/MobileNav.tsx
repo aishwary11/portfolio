@@ -10,10 +10,9 @@ const POPOVER_ID = 'primary-navigation';
 /**
  * Mobile navigation.
  *
- * Built on the native popover API, so Escape to close, click-outside dismissal,
- * top-layer stacking and the invoker's expanded state all come from the platform
- * rather than from hand-rolled listeners. The only behaviour left to add is
- * closing on navigate, which popovers deliberately do not do for you.
+ * Built on the native popover API, so Escape to close, light dismissal, top-layer
+ * stacking and the invoker's expanded state all come from the platform. The only
+ * behaviour added here is closing on navigate, which popovers do not do.
  */
 export function MobileNav() {
   const menu = useRef<HTMLDivElement>(null);
@@ -23,35 +22,40 @@ export function MobileNav() {
       <button
         type="button"
         popoverTarget={POPOVER_ID}
-        className="surface-interactive grid size-11 place-items-center text-slate-600 lg:hidden dark:text-slate-300"
+        className="hairline text-muted hover:text-chilli grid size-10 place-items-center rounded-full border transition-colors lg:hidden"
       >
         <Menu aria-hidden="true" className="size-4" />
         <span className="sr-only">Open navigation</span>
       </button>
 
       <div ref={menu} id={POPOVER_ID} popover="auto" className="nav-popover lg:hidden">
-        <div className="flex items-center justify-between px-3 pt-1 pb-3">
-          <span className="eyebrow">Navigate</span>
+        <div className="flex items-center justify-between px-2 pt-1 pb-3">
+          <span className="eyebrow">Index</span>
           <button
             type="button"
             popoverTarget={POPOVER_ID}
             popoverTargetAction="hide"
-            className="tap-area grid size-9 place-items-center rounded-md text-slate-500 hover:text-slate-900 dark:hover:text-white"
+            className="tap-area text-muted hover:text-chilli grid size-9 place-items-center rounded-full"
           >
             <X aria-hidden="true" className="size-4" />
             <span className="sr-only">Close navigation</span>
           </button>
         </div>
 
-        <ul>
-          {NAV_LINKS.map((link) => (
-            <li key={link.href}>
+        <ul className="hairline border-t">
+          {NAV_LINKS.map((link, index) => (
+            <li key={link.href} className="hairline border-b">
               <a
                 href={link.href}
                 onClick={() => menu.current?.hidePopover()}
-                className="tap-area block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-white/5 dark:hover:text-white"
+                className="tap-area flex items-baseline gap-3 px-2 py-3"
               >
-                {link.label}
+                <span className="text-chilli font-mono text-[0.625rem] tabular-nums">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <span className="font-display text-lg font-bold tracking-[-0.03em]">
+                  {link.label}
+                </span>
               </a>
             </li>
           ))}

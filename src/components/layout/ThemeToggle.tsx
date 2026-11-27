@@ -7,10 +7,9 @@ import { useThemeToggle } from '@/hooks/useTheme';
 /**
  * Theme switch.
  *
- * Which glyph shows is decided in CSS from the `dark` class on `<html>`, not
- * from React state. That means the correct icon is painted on the very first
- * frame — before this component hydrates — and there is no server/client
- * mismatch to work around.
+ * Which glyph shows is decided in CSS from the `dark` class on `<html>`, not from
+ * React state, so the correct icon paints on the first frame and there is no
+ * server/client mismatch to work around.
  */
 export function ThemeToggle() {
   const toggle = useThemeToggle();
@@ -19,7 +18,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      className="surface-interactive grid size-11 place-items-center text-slate-600 dark:text-slate-300"
+      className="hairline text-muted hover:text-chilli grid size-10 place-items-center rounded-full border transition-colors"
     >
       <Moon aria-hidden="true" className="size-4 dark:hidden" />
       <Sun aria-hidden="true" className="hidden size-4 dark:block" />

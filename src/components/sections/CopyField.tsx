@@ -22,27 +22,24 @@ interface CopyFieldProps {
  * A contact detail that can be opened or copied.
  *
  * Two actions, kept separate: the value is a link for people who want their mail
- * client, and the button copies for everyone who does not. Bundling both into one
- * control would make it impossible to guess which you were going to get.
+ * client, and the button copies for everyone who does not. The field is styled
+ * for the espresso panel it lives on, so it takes an explicit paper palette
+ * rather than the page-wide light/dark tokens.
  */
 export function CopyField({ label, value, href, icon }: CopyFieldProps) {
   const { copied, copy } = useCopyToClipboard();
 
   return (
-    <div className="surface-interactive flex items-center gap-4 p-4">
-      <span
-        aria-hidden="true"
-        className="grid size-10 shrink-0 place-items-center rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-300"
-      >
+    <div className="border-paper/15 flex items-center gap-3 border-b py-4">
+      <span aria-hidden="true" className="text-clay shrink-0">
         {icon}
       </span>
 
-      {/* Label and value are one target. Making only the value clickable left a
-          20px-tall link, well under the 44px minimum, and there is nothing to
-          gain from a reader having to hit the address exactly. */}
-      <a href={href} className="tap-area group min-w-0 flex-1 py-0.5">
-        <span className="eyebrow">{label}</span>
-        <span className="mt-1 block truncate font-mono text-sm text-slate-800 group-hover:text-indigo-600 dark:text-slate-200 dark:group-hover:text-indigo-400">
+      {/* Label and value are one target, so the link clears the 44px minimum
+          without having to hit the address exactly. */}
+      <a href={href} className="tap-area group min-w-0 flex-1">
+        <span className="eyebrow text-clay">{label}</span>
+        <span className="text-paper group-hover:text-chilli mt-1 block truncate font-mono text-sm transition-colors">
           {value}
         </span>
       </a>
@@ -50,10 +47,10 @@ export function CopyField({ label, value, href, icon }: CopyFieldProps) {
       <button
         type="button"
         onClick={() => copy(value)}
-        className="grid size-11 shrink-0 place-items-center rounded-lg border border-slate-200 text-slate-500 transition-colors hover:text-slate-900 dark:border-white/10 dark:hover:text-white"
+        className="border-paper/20 text-paper/60 hover:border-paper/60 hover:text-paper grid size-10 shrink-0 place-items-center rounded-full border transition-colors"
       >
         {copied ? (
-          <Check aria-hidden="true" className="size-4 text-emerald-500" />
+          <Check aria-hidden="true" className="text-mustard size-4" />
         ) : (
           <Copy aria-hidden="true" className="size-4" />
         )}

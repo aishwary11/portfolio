@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Geist_Mono, Inter, Space_Grotesk } from 'next/font/google';
+import { Archivo, Geist_Mono, Instrument_Serif, Inter } from 'next/font/google';
 import type { ReactNode } from 'react';
 
 import { Footer } from '@/components/layout/Footer';
@@ -11,18 +11,27 @@ import { THEME_INIT_SCRIPT } from '@/lib/theme';
 
 import './globals.css';
 
-const inter = Inter({
-  variable: '--font-inter',
+/**
+ * The display face carries the headlines at 800 with tight tracking; body copy
+ * is Inter and every label, date and count is mono. `optional` gives each
+ * webfont only the short block window, so above-fold text paints once.
+ */
+const archivo = Archivo({
+  variable: '--font-archivo',
   subsets: ['latin'],
-  /* `optional` gives the webfont only the ~100ms block window: above-fold text
-     paints once, in whichever font is ready — no fallback→webfont repaint of
-     the LCP element. The metric-adjusted fallback keeps either outcome CLS-safe,
-     and repeat visits win the window from disk cache. */
   display: 'optional',
 });
 
-const spaceGrotesk = Space_Grotesk({
-  variable: '--font-space-grotesk',
+const instrumentSerif = Instrument_Serif({
+  variable: '--font-instrument-serif',
+  weight: '400',
+  style: ['normal', 'italic'],
+  subsets: ['latin'],
+  display: 'optional',
+});
+
+const inter = Inter({
+  variable: '--font-inter',
   subsets: ['latin'],
   display: 'optional',
 });
@@ -112,11 +121,11 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  // Capping or locking zoom fails WCAG 1.4.4; the previous max of 5 is removed.
+  // Capping or locking zoom fails WCAG 1.4.4.
   colorScheme: 'dark light',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#faf9f7' },
-    { media: '(prefers-color-scheme: dark)', color: '#000000' },
+    { media: '(prefers-color-scheme: light)', color: '#f6efe6' },
+    { media: '(prefers-color-scheme: dark)', color: '#16100a' },
   ],
 };
 
@@ -127,10 +136,9 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
     <html
       lang="en"
       suppressHydrationWarning
-      /* Font variables live here, on :root, so tokens declared in @theme can
-         resolve them — on <body> they are one scope too deep and every
-         font-family silently falls back to system fonts. */
-      className={`${inter.variable} ${spaceGrotesk.variable} ${geistMono.variable}`}
+      /* Font variables live here, on :root, so the tokens declared in @theme can
+         resolve them. */
+      className={`${archivo.variable} ${instrumentSerif.variable} ${inter.variable} ${geistMono.variable}`}
     >
       <head>
         {/* Blocking on purpose: it has to win the race against first paint, or
@@ -138,6 +146,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="antialiased">
+        <div aria-hidden="true" className="grain" />
         <SkipLink />
         <div aria-hidden="true" className="scroll-progress" />
         <Navbar />

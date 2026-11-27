@@ -18,9 +18,9 @@ export const PROFILE = {
     'Technical Lead | Backend Architect | Node.js | Go | Python | Microservices | Distributed Systems | Kafka | Kubernetes | AI/LLM | RAG | pgvector',
   availability: 'Available for Technical Lead & Architect roles',
   summary:
-    'Technical Lead / Backend Architect with 8+ years of experience designing, building, and scaling FinTech, BFSI, and enterprise platforms. Hands-on expertise in Node.js, Go, Python/FastAPI, Kafka, PostgreSQL, Redis, Kubernetes, and AWS, with strong experience in microservices, distributed systems, event-driven architecture, multi-tenant SaaS, and API design.',
+    'Technical Lead and Senior Backend Engineer with 8+ years building and scaling FinTech, BFSI, healthcare and enterprise platforms. Hands-on with Go, Node.js, Python/FastAPI, Kafka, PostgreSQL, Redis, Kubernetes and AWS, across microservices, distributed systems, event-driven architecture, multi-tenant SaaS, API design and AI-powered RAG.',
   summaryExtended:
-    'Led 6+ engineers across architecture, technical decision-making, code reviews, mentoring, engineering standards, sprint planning, and production releases. Experienced in system design, performance optimization, CI/CD, cloud and hybrid infrastructure, security, observability, and production reliability. Built AI-powered RAG solutions using Python, FastAPI, Pydantic, Ollama, embeddings, and pgvector.',
+    'Directed 8+ engineers across architecture, technical decisions, code reviews, mentoring, engineering standards, sprint planning and production releases. Experienced in system design, performance optimization, CI/CD, hybrid cloud infrastructure, security, observability and production reliability — with AI-powered RAG assistants built on FastAPI, Pydantic, Ollama, embeddings and pgvector.',
   location: {
     city: 'Mumbai',
     region: 'Maharashtra',
@@ -46,8 +46,8 @@ export const PROFILE = {
 export const ROTATING_ROLES = [
   'Technical Lead',
   'Backend Architect',
+  'Senior Backend Engineer',
   'Distributed Systems Engineer',
-  'Go · Node.js · Python Specialist',
   'Event-Driven Platform Designer',
   'AI/LLM Platform Engineer',
 ] as const;
@@ -59,16 +59,16 @@ export const ROTATING_ROLES = [
 export const STATS: readonly Statistic[] = [
   { value: '8+', label: 'Years Engineering', detail: 'Fintech, BFSI & HealthTech platforms' },
   { value: '8', label: 'Companies Shipped For', detail: 'Enterprise & high-growth teams' },
-  { value: '6+', label: 'Engineers Led', detail: 'Architecture, reviews & mentorship' },
+  { value: '8+', label: 'Engineers Led', detail: 'Architecture, reviews & mentorship' },
   { value: '35%', label: 'Faster Critical APIs', detail: 'PostgreSQL tuning at First Credit' },
 ];
 
 export const NAV_LINKS: readonly NavLink[] = [
   { label: 'About', href: '#about' },
   { label: 'Architecture', href: '#architecture' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Achievements', href: '#achievements' },
+  { label: 'Stack', href: '#skills' },
+  { label: 'Career', href: '#experience' },
+  { label: 'Impact', href: '#achievements' },
   { label: 'Education', href: '#education' },
   { label: 'Contact', href: '#contact' },
 ];

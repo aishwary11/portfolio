@@ -90,7 +90,7 @@ const LAYOUT: ReadonlyMap<string, { x: number; y: number }> = (() => {
 
 const NODES_BY_ID = new Map(GRAPH_NODES.map((node) => [node.id, node]));
 
-const BASE_EDGE_COLOR = 'light-dark(rgb(15 23 42 / 0.18), rgb(250 249 247 / 0.18))';
+const BASE_EDGE_COLOR = 'light-dark(rgb(22 16 10 / 0.16), rgb(246 239 230 / 0.22))';
 
 /**
  * The platform as a graph: entry points, services, streams and stores.
@@ -229,12 +229,13 @@ export default function ArchitectureGraphCanvas() {
                   x={point.x}
                   y={point.y + 24}
                   textAnchor="middle"
-                  className={[
-                    'font-mono text-[11px]',
-                    active === node.id
-                      ? 'fill-slate-900 dark:fill-white'
-                      : 'fill-slate-600 dark:fill-slate-400',
-                  ].join(' ')}
+                  className="font-mono text-[11px]"
+                  style={{
+                    fill:
+                      active === node.id
+                        ? 'light-dark(#16100a, #f6efe6)'
+                        : 'light-dark(#6b5745, #b7a48f)',
+                  }}
                 >
                   {node.label}
                 </text>
@@ -252,7 +253,7 @@ export default function ArchitectureGraphCanvas() {
               className="size-1.5 shrink-0 rounded-full"
               style={{ backgroundColor: activeColor }}
             />
-            <span className="text-slate-700 dark:text-slate-300">{activeNode.label}</span>
+            <span className="text-body">{activeNode.label}</span>
             <span aria-hidden="true">·</span>
             <span>{activeNode.detail}</span>
           </>

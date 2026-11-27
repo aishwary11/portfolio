@@ -1,18 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
-  <defs>
-    <linearGradient id="mark" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#6366F1" />
-      <stop offset="55%" stop-color="#8B5CF6" />
-      <stop offset="100%" stop-color="#22D3EE" />
-    </linearGradient>
-  </defs>
-
-  <rect width="192" height="192" rx="44" fill="url(#mark)" />
+  <rect width="192" height="192" rx="44" fill="#16100a" />
+  <circle cx="152" cy="40" r="9" fill="#c8102e" />
 
   <!-- Initial, drawn as strokes so it stays legible at 16px and rasterizes
        without depending on a font being available. -->
-  <g stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <path d="M 60 141 L 96 51 L 132 141" />
-    <path d="M 74 111 L 118 111" />
+  <g stroke="#f6efe6" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M 56 145 L 96 47 L 136 145" />
+    <path d="M 72 111 L 120 111" />
   </g>
 </svg>

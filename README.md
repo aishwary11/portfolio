@@ -14,8 +14,22 @@ statically rendered, built from a typed copy of the resume.
 | UI         | React 19 with the React Compiler                              |
 | Language   | TypeScript 5.9, `strict`                                      |
 | Styling    | Tailwind CSS 4 — CSS-first config, no `tailwind.config.js`    |
+| Type       | Archivo, Instrument Serif, Inter, Geist Mono via `next/font`  |
 | Lint       | ESLint 10 flat config, `next/core-web-vitals` + SonarJS rules |
 | Formatting | Prettier with the Tailwind class-sorting plugin               |
+
+## Design
+
+The page is set like an editorial magazine rather than a dashboard. Cream paper
+(`#f6efe6`) carries the reading chapters, espresso (`#16100a`) frames the
+photographic ones, and chilli red (`#c8102e`) is spent only on chapter
+numerals, links and the live dot. Archivo sets the headlines, Instrument Serif
+italic carries the one emphasised word inside each of them, Inter is the body
+face and Geist Mono every label, date and count.
+
+Photography lives in `public/images` — a laptop-led hero, a monitor macro for
+the Architecture chapter, a workspace still for About and a dusk city for
+Contact — all in the same warm grade so the page has one light source.
 
 ## Getting started
 
@@ -76,9 +90,9 @@ src/
 │  ├─ opengraph-image.tsx  social card, rendered at build time
 │  └─ manifest.ts, robots.ts, sitemap.ts
 ├─ components/
-│  ├─ layout/    Navbar, MobileNav, Footer, ThemeToggle, SkipLink, background
+│  ├─ layout/    Navbar, MobileNav, Footer, ThemeToggle, SkipLink, Marquee
 │  ├─ sections/  One component per resume section
-│  └─ ui/        Section wrapper and Tag
+│  └─ ui/        Section chapter frame, ChapterBanner and Tag
 ├─ data/         The resume, as typed data
 ├─ hooks/        Client-only hooks
 ├─ lib/          Tenure maths, structured data, theme constants, `cn`

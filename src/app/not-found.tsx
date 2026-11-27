@@ -8,21 +8,24 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <section className="flex min-h-dvh flex-col items-center justify-center px-6 text-center">
-      <p className="eyebrow">Error 404</p>
-      <h1 className="mt-4 text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl dark:text-white">
-        This page does not exist
-      </h1>
-      <p className="mt-4 max-w-md text-base text-slate-600 dark:text-slate-400">
-        The portfolio is a single page. Head back to the start and use the navigation to find what
-        you were after.
-      </p>
-      <Link
-        href="/"
-        className="mt-8 inline-flex items-center rounded-xl bg-slate-900 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-slate-700 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200"
-      >
-        Back to the portfolio
-      </Link>
+    <section className="flex min-h-dvh flex-col justify-center px-5 py-24 sm:px-8 lg:px-10">
+      <div className="mx-auto w-full max-w-[1400px]">
+        <p className="eyebrow">
+          <span className="text-chilli tabular-nums">404</span>
+          <span aria-hidden="true" className="h-px w-5 bg-current opacity-40" />
+          Page not found
+        </p>
+        <h1 className="display mt-6 max-w-3xl text-[clamp(2.5rem,6vw,5rem)]">
+          This page <em>does not</em> exist
+        </h1>
+        <p className="text-muted mt-5 max-w-md text-base leading-relaxed">
+          The portfolio is a single page. Head back to the start and use the index to find what you
+          were after.
+        </p>
+        <Link href="/" className="btn btn-primary mt-8">
+          Back to the portfolio
+        </Link>
+      </div>
     </section>
   );
 }

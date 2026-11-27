@@ -10,7 +10,8 @@ import { ROTATING_ROLES } from '@/data/profile';
  *
  * Server-rendered output is the first role in full, and the animation only takes
  * over once mounted — so the line is never blank, never mismatched on hydration,
- * and reads correctly with JavaScript disabled.
+ * and reads correctly with JavaScript disabled. It is set in serif italic as a
+ * counterpoint to the grotesque name.
  */
 export function TypingRoles() {
   const mounted = useMounted();
@@ -19,17 +20,14 @@ export function TypingRoles() {
 
   return (
     <p
-      className="flex min-h-8 items-center font-mono text-xl text-slate-700 sm:text-2xl dark:text-slate-300"
+      className="serif text-clay flex min-h-8 items-center text-xl sm:text-2xl"
       /* The value changes on a timer; announcing every character would be noise. */
       aria-live="off"
     >
-      <span aria-hidden="true" className="mr-2 text-indigo-500">
-        &gt;
-      </span>
       {role}
       <span
         aria-hidden="true"
-        className="ml-0.5 inline-block h-5 w-2 bg-indigo-500 motion-safe:animate-[caret-blink_1.1s_steps(1,end)_infinite]"
+        className="bg-chilli ml-1 inline-block h-[1.05em] w-0.5 motion-safe:animate-[caret-blink_1.1s_steps(1,end)_infinite]"
       />
       <span className="sr-only">{ROTATING_ROLES.join(', ')}</span>
     </p>

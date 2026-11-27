@@ -24,10 +24,10 @@ export interface GraphLink {
 
 /** Legend metadata: one line per group, keyed by the graph group. */
 export const GROUP_META: Readonly<Record<GraphGroup, { label: string; color: string }>> = {
-  edge: { label: 'Entry points', color: '#8B5CF6' },
-  service: { label: 'Services', color: '#6366F1' },
-  data: { label: 'Streams & stores', color: '#06B6D4' },
-  ai: { label: 'AI / LLM', color: '#10B981' },
+  edge: { label: 'Entry points', color: '#C9A58B' },
+  service: { label: 'Services', color: '#C8102E' },
+  data: { label: 'Streams & stores', color: '#8C6A4F' },
+  ai: { label: 'AI / LLM', color: '#E8B84B' },
 };
 
 export const GRAPH_NODES: readonly GraphNode[] = [

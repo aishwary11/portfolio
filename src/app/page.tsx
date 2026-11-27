@@ -6,6 +6,7 @@ import { Education } from '@/components/sections/Education';
 import { Experience } from '@/components/sections/Experience';
 import { Hero } from '@/components/sections/Hero';
 import { Skills } from '@/components/sections/Skills';
+import { Marquee } from '@/components/layout/Marquee';
 
 /**
  * The tenure figures are computed from the current date, so a build from six
@@ -16,14 +17,15 @@ export const revalidate = 86_400;
 
 /**
  * Every section here is a Server Component. Only four leaves ship JavaScript —
- * the theme switch, the mobile menu, the typed role line and the copy buttons on
- * the contact details — because the reveals, the progress bar and the
- * disclosures are all native CSS and HTML.
+ * the theme switch, the mobile menu, the typed role line and the copy buttons —
+ * because the reveals, the progress bar and the disclosures are native CSS and
+ * HTML.
  */
 export default function HomePage() {
   return (
     <>
       <Hero />
+      <Marquee />
       <About />
       <Architecture />
       <Skills />

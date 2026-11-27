@@ -18,7 +18,7 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
   {
     title: 'Engineering Leadership',
     description:
-      'Led 6+ engineers across architecture, technical decision-making, code reviews, mentoring, engineering standards, sprint planning, and production releases.',
+      'Directed 8+ engineers across architecture, technical decision-making, code reviews, mentoring, engineering standards, sprint planning, and production releases.',
     icon: Users,
     badge: 'Leadership',
   },
