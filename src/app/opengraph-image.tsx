@@ -29,14 +29,14 @@ export default function OpengraphImage() {
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
-        backgroundColor: '#f6efe6',
-        color: '#16100a',
+        backgroundColor: '#1e140d',
+        color: '#f6efe6',
         padding: 72,
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-        <div style={{ width: 10, height: 10, borderRadius: 999, backgroundColor: '#c8102e' }} />
-        <div style={{ fontSize: 20, letterSpacing: 4, color: '#7a6350' }}>
+        <div style={{ width: 10, height: 10, borderRadius: 999, backgroundColor: '#e5566a' }} />
+        <div style={{ fontSize: 20, letterSpacing: 4, color: '#c9a58b' }}>
           {`PORTFOLIO — 2026 · ${PROFILE.location.city.toUpperCase()}`}
         </div>
       </div>
@@ -45,7 +45,7 @@ export default function OpengraphImage() {
         <div style={{ fontSize: 104, fontWeight: 700, letterSpacing: -4, lineHeight: 1 }}>
           {PROFILE.name}
         </div>
-        <div style={{ fontSize: 34, marginTop: 18, color: '#6b5745' }}>
+        <div style={{ fontSize: 34, marginTop: 18, color: '#c9a58b' }}>
           {`${PROFILE.title} · Backend Architect`}
         </div>
       </div>
@@ -54,9 +54,9 @@ export default function OpengraphImage() {
         style={{
           display: 'flex',
           gap: 40,
-          borderTop: '1px solid rgba(22,16,10,0.18)',
+          borderTop: '1px solid rgba(246,239,230,0.22)',
           paddingTop: 28,
-          color: '#6b5745',
+          color: '#c9a58b',
           fontSize: 23,
         }}
       >
