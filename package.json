@@ -31,7 +31,7 @@
     "typescript-eslint": "^8.74.0"
   },
   "engines": {
-    "node": ">=20.9.0"
+    "node": ">=24.0.0"
   },
   "name": "portfolio",
   "overrides": {
@@ -40,15 +40,16 @@
   "private": true,
   "scripts": {
     "build": "next build",
-    "dev": "next dev --turbopack",
+    "dev": "next dev",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "icons": "node scripts/build-icons.mjs",
+    "icons": "node scripts/build-icons.ts",
     "lint": "eslint . --max-warnings=0",
     "lint:fix": "eslint . --fix",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "verify": "npm run format:check && npm run typecheck && npm run lint && npm run build"
   },
+  "type": "module",
   "version": "1.0.0"
 }

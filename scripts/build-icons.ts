@@ -15,15 +15,17 @@
  * that size and the default 37px stroke disappears into the espresso ground.
  * From 48 px up the mark is the same drawing as the SVG.
  *
- * Run with `npm run icons` after changing the colours or the letter.
+ * Run with `npm run icons` after changing the colours or the letter. Node
+ * executes this file directly — type stripping removes the annotations, so
+ * there is no build step, and only erasable TypeScript syntax is allowed.
  */
 import { mkdir, writeFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 import sharp from 'sharp';
 
-const ROOT = fileURLToPath(new URL('..', import.meta.url));
+/** `import.meta.dirname` (Node 20.11+) beats hand-rolled URL maths here. */
+const ROOT = path.resolve(import.meta.dirname, '..');
 
 const COFFEE = '#16100a';
 const CREAM = '#f6efe6';
@@ -45,7 +47,7 @@ const MARK = `
  * widened and the strokes thickened so the A still resolves one pixel wide at
  * 16 px; the dot is dropped at 16 and enlarged at 32 to stay a circle.
  */
-function smallMark(stroke, dotRadius) {
+function smallMark(stroke: number, dotRadius: number): string {
   const dot = dotRadius
     ? '<circle cx="404" cy="110" r="' + dotRadius + '" fill="' + FLAME + '" />\n  '
     : '';
@@ -57,8 +59,14 @@ function smallMark(stroke, dotRadius) {
   ${dot}`;
 }
 
+interface IconOptions {
+  readonly rx?: number;
+  readonly scale?: number;
+  readonly mark?: string;
+}
+
 /** `rx` 0 gives the full-bleed square iOS and maskable icons expect. */
-function icon({ rx = 116, scale = 1, mark = MARK } = {}) {
+function icon({ rx = 116, scale = 1, mark = MARK }: IconOptions = {}): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <rect width="512" height="512"${rx ? ` rx="${rx}"` : ''} fill="${COFFEE}" />
   <g transform="translate(256 256) scale(${scale}) translate(-256 -256)">${mark}</g>
@@ -72,13 +80,16 @@ const maskable = icon({ rx: 0, scale: 0.74 });
 const small16 = icon({ mark: smallMark(68, 0) });
 const small32 = icon({ mark: smallMark(58, 34) });
 
-const render = (source, size) => sharp(Buffer.from(source)).resize(size, size).png().toBuffer();
+const render = (source: string, size: number): Promise<Buffer> =>
+  sharp(Buffer.from(source)).resize(size, size).png().toBuffer();
+
+type IcoEntry = readonly [size: number, source: string];
 
 /**
  * ICO container holding PNG data, which every browser since Vista reads.
  * The directory entry needs explicit byte offsets, hence the manual assembly.
  */
-async function buildIco(entries) {
+async function buildIco(entries: readonly IcoEntry[]): Promise<Buffer> {
   const images = await Promise.all(entries.map(([size, source]) => render(source, size)));
 
   const header = Buffer.alloc(6);
@@ -105,7 +116,7 @@ async function buildIco(entries) {
   return Buffer.concat([header, ...directory, ...images]);
 }
 
-const outputs = [
+const outputs: [string, Buffer][] = [
   ['public/icon-192.png', await render(rounded, 192)],
   ['public/icon-512.png', await render(rounded, 512)],
   ['public/icon-maskable-512.png', await render(maskable, 512)],

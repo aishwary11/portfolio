@@ -31,6 +31,13 @@ const nextConfig: NextConfig = {
 
   poweredByHeader: false,
 
+  images: {
+    // Next 16 dropped the minimum optimizer cache to four hours. These
+    // photographs only change when they are replaced, so keep them cached for
+    // a month instead of re-encoding the same file several times a day.
+    minimumCacheTTL: 60 * 60 * 24 * 31,
+  },
+
   experimental: {
     // Both icon packs are large barrel files; this rewrites imports to the
     // individual modules so only the icons actually used are bundled.

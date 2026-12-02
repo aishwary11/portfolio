@@ -13,6 +13,7 @@ statically rendered, built from a typed copy of the resume.
 | Framework  | Next.js 16 (App Router, Turbopack)                            |
 | UI         | React 19 with the React Compiler                              |
 | Language   | TypeScript 5.9, `strict`                                      |
+| Runtime    | Node 24 LTS; scripts run TypeScript natively, no build step   |
 | Styling    | Tailwind CSS 4 — CSS-first config, no `tailwind.config.js`    |
 | Type       | Archivo, Instrument Serif, Inter, Geist Mono via `next/font`  |
 | 3D         | three.js, imported dynamically below the fold                 |
@@ -24,7 +25,7 @@ statically rendered, built from a typed copy of the resume.
 The page is set like an editorial magazine rather than a dashboard. A deep
 coffee ground (`#1e140d`) carries the whole page, cream (`#f6efe6`) is the ink
 and the photographic bands, chilli red (`#c8102e`) fills the buttons, and a
-lighter flame (`#e0475a`) carries small accents — chapter numerals, links, the
+lighter flame (`#e5566a`) carries small accents — chapter numerals, links, the
 hover state — so they clear 4.5:1 on coffee. Archivo sets the headlines, Instrument Serif
 italic carries the one emphasised word inside each of them, Inter is the body
 face and Geist Mono every label, date and count.
@@ -43,7 +44,10 @@ nothing depends on WebGL.
 
 ## Getting started
 
-Node 20.9 or newer.
+Node 24 (current LTS) or newer. Next.js 16 needs 20.9, but Node 20 is past
+end-of-life. The project is `"type": "module"`, so `scripts/build-icons.ts` is
+executed by Node's native type stripping — `npm run icons` needs no runner,
+transpile step or `tsx`.
 
 ```bash
 npm ci
@@ -134,6 +138,11 @@ degrades to a static style.
 
 **Motion is opt-out-aware.** Every animation is disabled under
 `prefers-reduced-motion: reduce`, in CSS and in the typewriter hook.
+
+**Scripts are TypeScript, run by Node.** `scripts/build-icons.ts` is erased and
+executed directly by Node 24's stable type stripping, so the one build-time
+script needs no bundler, watcher or `tsx`. Only erasable syntax is used, and
+`npm run typecheck` still checks it with the rest of the project.
 
 ## Accessibility
 
