@@ -29,16 +29,17 @@ export const ROLES: readonly Role[] = [
       'pgvector',
       'Ollama',
       'Embeddings',
+      'MCP',
     ],
     highlights: [
-      'Led the V2 re-architecture of a large-scale credit lending platform into scalable DDD-based microservices using Node.js, React, PostgreSQL, Kafka, Redis, and Kubernetes across hybrid cloud/on-prem environments.',
-      'Led a 6+ engineer team across architecture, code reviews, mentoring, engineering standards, sprint planning, and releases; designed multi-tenant architecture using PostgreSQL and Redis.',
-      'Built an AI-powered RAG assistant using Python, FastAPI, Pydantic, Ollama, pgvector, and embeddings, with structured validation and a guardrail-oriented architecture for controlled and grounded responses.',
-      'Optimized PostgreSQL query plans, indexing, and partitioning, reducing critical API response times by 35%.',
+      'Architected the V2 re-architecture of a large-scale credit lending platform into scalable DDD-based microservices using Node.js, React, PostgreSQL, Kafka, Redis, and Kubernetes across hybrid cloud/on-prem environments.',
+      'Directed an 8+ engineer team across architecture, code reviews, mentoring, engineering standards, sprint planning, and releases; established multi-tenant architecture using PostgreSQL and Redis, and developed a Model Context Protocol (MCP) PoC to evaluate tenant-aware tool access and context handling.',
+      'Built an AI-powered RAG assistant using Python, FastAPI, Pydantic, Ollama, pgvector, and embeddings; optimized PostgreSQL query plans, indexing, and partitioning, reducing critical API response times by 35%.',
     ],
     focus: [
       'DDD-based microservices across hybrid cloud and on-premises Kubernetes',
       'Multi-tenant architecture in PostgreSQL with Redis caching',
+      'Model Context Protocol PoC for tenant-aware tool access and context handling',
       'Guardrail-oriented RAG on Python, FastAPI, Pydantic, Ollama and pgvector',
       'PostgreSQL query-plan, indexing and partitioning tuning — 35% faster critical APIs',
     ],
@@ -54,7 +55,6 @@ export const ROLES: readonly Role[] = [
     stack: [
       'Python',
       'FastAPI',
-      'Pydantic',
       'Go (Golang)',
       'Node.js',
       'React',
@@ -68,15 +68,13 @@ export const ROLES: readonly Role[] = [
       'RBAC',
     ],
     highlights: [
-      'Architected a connected healthcare platform with a custom smart app collecting patient health metrics, including heart rate and other vital readings, for centralized doctor access.',
-      'Designed multi-tenant healthcare architecture supporting controlled access to patient data, doctor profiles, appointments, availability, and scheduling using Python/FastAPI, Go, Node.js, React, PostgreSQL, Redis, Kafka, and Kubernetes.',
-      'Developed FastAPI-based backend services using Pydantic for request/response validation and schema modeling, integrating PostgreSQL and Redis for healthcare data and high-performance API workflows.',
-      'Implemented event-driven architecture using Kafka and the Transactional Outbox Pattern, with secure JWT, RBAC, TOTP MFA, Argon2, refresh-token rotation, and Redis-backed sessions.',
+      'Architected a connected healthcare platform with a custom Smart App collecting patient health metrics, including heart rate and other vital readings, for centralized doctor access.',
+      'Engineered multi-tenant healthcare workflows for controlled access to patient data, doctor profiles, appointments, availability, and scheduling, using Python/FastAPI, Go, Node.js, React, PostgreSQL, Redis, Kafka, and Kubernetes.',
+      'Established event-driven architecture using Kafka and the Transactional Outbox Pattern, with secure JWT, RBAC, TOTP MFA, Argon2, refresh-token rotation, and Redis-backed sessions.',
     ],
     focus: [
-      'Smart-app vitals capture feeding a centralized doctor-access platform',
-      'Multi-tenant healthcare data with controlled patient-data access',
-      'FastAPI services with Pydantic validation and schema modeling',
+      'Smart App vitals capture feeding a centralized doctor-access platform',
+      'Multi-tenant healthcare workflows with controlled patient-data access',
       'Kafka with the Transactional Outbox Pattern and JWT, RBAC, TOTP MFA, Argon2',
     ],
   },
@@ -128,8 +126,8 @@ export const ROLES: readonly Role[] = [
     ],
     highlights: [
       'Modernized lending platform services using Node.js, PostgreSQL, Redis, RabbitMQ, React.js, and Angular, supporting customer-facing and operational applications.',
-      'Designed a configuration-driven Go API Gateway for centralized request routing, authentication, rate limiting, and dynamic service configuration.',
-      'Led migration from RabbitMQ to Apache Kafka for more scalable asynchronous processing and improved fault tolerance.',
+      'Engineered a configuration-driven Go API Gateway for centralized request routing, authentication, rate limiting, and dynamic service configuration.',
+      'Led migration from RabbitMQ to Apache Kafka for scalable asynchronous processing and improved fault tolerance.',
     ],
     focus: [
       'Configuration-driven API Gateway in Go for routing, auth and rate limiting',
@@ -147,7 +145,7 @@ export const ROLES: readonly Role[] = [
     stack: ['Node.js', 'Express.js', 'React.js', 'GraphQL', 'Redis', 'Python', 'FastAPI'],
     highlights: [
       'Developed scalable enterprise applications using Node.js, Express.js, React.js, GraphQL, and Redis, improving backend and application performance through caching and optimization.',
-      'Developed backend services for an event-organizing application using Python and FastAPI building REST APIs for event management and related workflows.',
+      'Developed backend services for an event-organizing application using Python and FastAPI, building REST APIs for event management and related workflows.',
     ],
     focus: [
       'GraphQL APIs and Redis caching for high-volume content processing',
@@ -164,9 +162,12 @@ export const ROLES: readonly Role[] = [
     domain: 'MarTech & Loyalty Platforms',
     stack: ['Node.js', 'Express.js', 'Angular', 'React.js', 'Node-cache', 'REST APIs'],
     highlights: [
-      'Built reusable Node.js REST APIs and React/Angular applications, improving performance through Node-cache, modular backend architecture, and reusable components.',
+      'Built reusable Node.js REST APIs and React/Angular applications for a loyalty and rewards platform, supporting reward management, gift cards, and customer engagement workflows, while improving performance through Node-cache and modular backend architecture.',
     ],
-    focus: ['Reusable REST APIs and admin dashboards with Node-cache optimization'],
+    focus: [
+      'Loyalty, rewards and gift-card workflows across customer engagement screens',
+      'Reusable REST APIs and Node-cache performance tuning',
+    ],
   },
   {
     company: 'Blockworks Technologies Pvt Ltd',
@@ -187,11 +188,11 @@ export const ROLES: readonly Role[] = [
       'Smart Contracts',
     ],
     highlights: [
-      'Developed Ethereum smart contracts and decentralized applications using Solidity, Web3.js, Node.js, and React.js, integrating Stripe, PayPal, and cryptocurrency wallets.',
+      'Developed Ethereum smart contracts and decentralized applications using Solidity, Web3.js, Node.js, and React.js, integrating payment gateways and cryptocurrency wallets.',
     ],
     focus: [
       'Ethereum smart contracts in Solidity with Web3.js dApp front-ends',
-      'Stripe, PayPal and cryptocurrency wallet payment integrations',
+      'Payment gateway and cryptocurrency wallet integrations',
     ],
   },
   {

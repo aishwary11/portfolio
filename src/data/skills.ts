@@ -137,6 +137,7 @@ export const SKILL_CATEGORIES: readonly SkillCategory[] = [
       { name: 'Valkey', icon: null, color: '#FF4785' },
       { name: 'PostgreSQL', icon: SiPostgresql, color: '#4169E1' },
       { name: 'pgvector', icon: SiPostgresql, color: '#336791' },
+      { name: 'DynamoDB', icon: null, color: '#4053D6' },
     ],
   },
   {
@@ -152,6 +153,7 @@ export const SKILL_CATEGORIES: readonly SkillCategory[] = [
       { name: 'Claude Code', icon: SiClaude, color: '#D97706' },
       { name: 'Ollama', icon: SiOllama, color: '#94A3B8' },
       { name: 'Embeddings', icon: null, color: '#8B5CF6' },
+      { name: 'Model Context Protocol (MCP)', icon: null, color: '#E5566A' },
     ],
   },
   {

@@ -38,9 +38,9 @@ export const ARCHITECTURE_PILLARS: readonly ArchitecturePillar[] = [
     title: 'AI, LLMs & Vector Retrieval',
     subtitle: 'Production RAG assistants',
     description:
-      'AI-powered RAG assistants built with Python and FastAPI, using Pydantic for structured validation, a guardrail-oriented architecture for controlled, grounded responses, and Ollama, pgvector and embeddings for retrieval.',
+      'AI-powered RAG assistants built with Python and FastAPI, using Pydantic for structured validation, a guardrail-oriented architecture for controlled, grounded responses, and Ollama, pgvector and embeddings for retrieval — plus a Model Context Protocol (MCP) proof of concept for tenant-aware tool access.',
     icon: Sparkles,
-    tags: ['RAG', 'Python / FastAPI', 'Pydantic', 'pgvector', 'Ollama', 'Embeddings'],
+    tags: ['RAG', 'Python / FastAPI', 'Pydantic', 'pgvector', 'Ollama', 'MCP'],
     color: '#10B981',
   },
 ];

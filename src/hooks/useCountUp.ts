@@ -12,7 +12,7 @@ interface CountUpOptions {
   readonly delayMs?: number;
 }
 
-/** Parse a stat figure like "8+", "6+", "35%" or "8" into prefix, number, suffix. */
+/** Parse a stat figure like "8+", "35%" or "8" into prefix, number, suffix. */
 export function parseStatValue(raw: string): { prefix: string; target: number; suffix: string } {
   // Scanned by hand rather than one backtracking regex — the figures are short,
   // and a linear walk has no pathological cases to argue about.
