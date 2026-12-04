@@ -14,8 +14,7 @@ export const PROFILE = {
   name: 'Aishwary Shah',
   initials: 'AS',
   title: 'Technical Lead',
-  headline:
-    'Technical Lead | Backend Architect | Node.js | Go | Python | Microservices | Distributed Systems | Kafka | Kubernetes | AI/LLM | RAG | pgvector',
+  headline: 'Technical Lead | Senior Backend Engineer | Backend Architect',
   availability: 'Available for Technical Lead & Architect roles',
   summary:
     'Technical Lead and Senior Backend Engineer with 8+ years building and scaling FinTech, BFSI, healthcare and enterprise platforms. Hands-on expertise in Go, Node.js, Python/FastAPI, Kafka, PostgreSQL, Redis, Kubernetes and AWS, with strong experience across microservices, distributed systems, event-driven architecture, multi-tenant SaaS, API design and AI-powered RAG.',
